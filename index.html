@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHUCLOUDY // RATIONAL ARCHIVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        
+        :root {
+            --accent: #ffffff; /* 纯白高亮 */
+            --bg: #050505; /* 极深黑底色 */
+            --surface: #111111; /* 面板黑 */
+            --border: #27272a; /* 纯正灰色边框 (zinc-800) */
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #e4e4e7; /* zinc-200 */
+            font-family: 'Noto Sans SC', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        /* 工业风网格背景，使用纯灰线条 */
+        .grid-bg {
+            background-image: 
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        /* 纯粹的黑白工业风按钮 */
+        .btn-primary {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            font-family: 'JetBrains Mono', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 10px 24px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        /* 自定义克制的滚动条 */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); }
+        ::-webkit-scrollbar-thumb:hover { background: #52525b; } /* zinc-600 */
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <!-- 左下角极简版权/状态标识 -->
+    <div class="fixed left-6 bottom-10 hidden xl:block origin-left -rotate-90 text-[10px] font-mono text-zinc-500 tracking-widest uppercase">
+        ChuCloudy // Rational Observation
+    </div>
+
+    <!-- 顶部导航 -->
+    <nav class="border-b border-zinc-800 bg-[#050505]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-4 cursor-pointer" onclick="showSection('home')">
+                <div class="w-2 h-6 bg-white"></div>
+                <div class="text-lg font-bold tracking-tight text-white">CHUCLOUDY</div>
+            </div>
+            <div class="flex space-x-8 text-[11px] font-mono uppercase tracking-widest text-zinc-400">
+                <a href="#" onclick="showSection('home')" class="hover:text-white transition">Index</a>
+                <a href="#" onclick="showSection('blog-list')" class="hover:text-white transition">Archive</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto px-6 pt-16 pb-32">
+        
+        <!-- 首页视图 -->
+        <section id="home-section">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- 左侧：主要内容 -->
+                <div class="flex-1 space-y-16">
+                    <header class="border-b border-zinc-800 pb-10">
+                        <div class="text-white font-mono text-[10px] tracking-widest mb-4">INTRODUCTION</div>
+                        <h1 class="text-4xl md:text-5xl font-bold tracking-tight mb-6 leading-tight text-zinc-100">
+                            理性观察，<br/><span class="text-zinc-500 font-light">系统化输出。</span>
+                        </h1>
+                        <p class="text-zinc-400 max-w-lg text-sm md:text-base leading-relaxed">
+                            在这个信息过载的时代，我尝试通过写作来建立个人知识的秩序。这里记录了关于技术架构、设计美学以及生活本质的客观思考。
+                        </p>
+                    </header>
+
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-end mb-4">
+                            <h2 class="text-xs font-mono uppercase tracking-widest text-zinc-500">Latest Publications</h2>
+                        </div>
+                        <div id="featured-posts" class="grid gap-6">
+                            <!-- JS 注入 -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧：站点信息面板 -->
+                <div class="lg:w-72 space-y-8">
+                    <div class="bg-zinc-900/30 border border-zinc-800 p-6">
+                        <div class="text-[10px] font-mono text-zinc-500 mb-6 tracking-widest uppercase border-b border-zinc-800 pb-2">Site Metadata</div>
+                        <div class="space-y-4">
+                            <div class="text-sm text-zinc-300">
+                                致力于探讨复杂系统背后的底层逻辑，以及极简主义在数字生活中的实践。
+                            </div>
+                            <ul class="text-[10px] font-mono text-zinc-500 space-y-2 pt-4">
+                                <li>> THEME: MONOCHROME</li>
+                                <li>> UI_DESIGN: INDUSTRIAL_MINIMAL</li>
+                                <li>> STATUS: MAINTAINED</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <button onclick="showSection('blog-list')" class="btn-primary w-full text-center">
+                        浏览全部文章
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 存档页视图 -->
+        <section id="blog-list-section" class="hidden">
+            <div class="mb-12 border-b border-zinc-800 pb-6">
+                <div class="text-white font-mono text-[10px] tracking-widest mb-2">ALL PUBLICATIONS</div>
+                <h2 class="text-3xl font-bold tracking-tight text-zinc-100">Archive</h2>
+            </div>
+            <div id="all-posts" class="space-y-4">
+                <!-- JS 注入 -->
+            </div>
+        </section>
+
+        <!-- 文章详情 -->
+        <section id="post-detail-section" class="hidden">
+            <div class="max-w-3xl">
+                <button onclick="showSection('blog-list')" class="text-[11px] font-mono text-zinc-500 hover:text-white transition mb-10 flex items-center">
+                    <i class="fas fa-arrow-left mr-2"></i> BACK TO ARCHIVE
+                </button>
+                
+                <article>
+                    <header class="mb-12 border-b border-zinc-800 pb-8">
+                        <div id="post-meta-top" class="text-[10px] font-mono text-white tracking-widest mb-4"></div>
+                        <h1 id="post-title" class="text-3xl md:text-4xl font-bold leading-tight text-zinc-100"></h1>
+                    </header>
+                    
+                    <div id="post-content" class="prose prose-invert max-w-none text-zinc-300 leading-loose text-sm md:text-base space-y-6">
+                        <!-- 内容 -->
+                    </div>
+
+                    <!-- 讨论区 -->
+                    <div class="mt-24 pt-12 border-t border-zinc-800">
+                        <div class="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-8">Responses / 讨论区</div>
+                        <div class="space-y-6">
+                            <div class="flex gap-4">
+                                <input id="comment-name" type="text" placeholder="Name / 称呼" class="bg-zinc-900/40 border border-zinc-800 px-4 py-3 text-sm outline-none focus:border-white w-1/3 text-zinc-200 transition">
+                                <input id="comment-text" type="text" placeholder="Share your thoughts / 留下你的见解..." class="bg-zinc-900/40 border border-zinc-800 px-4 py-3 text-sm outline-none focus:border-white flex-1 text-zinc-200 transition">
+                                <button onclick="addComment()" class="bg-zinc-950 text-white border border-zinc-700 px-6 text-sm hover:bg-white hover:text-black hover:border-white transition">提交</button>
+                            </div>
+                            <div id="comments-display" class="space-y-4 pt-6">
+                                <!-- 评论内容 -->
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-zinc-800 py-10">
+        <div class="max-w-5xl mx-auto px-6 flex justify-between items-center text-[10px] font-mono text-zinc-600">
+            <div>© 2024 CHUCLOUDY. ALL RIGHTS RESERVED.</div>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-white transition">GITHUB</a>
+                <a href="#" class="hover:text-white transition">RSS</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const posts = [
+            {
+                id: "PUB-001",
+                title: "极简主义与系统架构的共通性",
+                excerpt: "无论是代码层面的重构，还是物理空间的整理，其核心都在于降低系统的熵值，从而提升整体的运行效率与稳定性。",
+                category: "ARCHITECTURE",
+                date: "2024.05.21",
+                content: `
+                    <p>在设计这个博客时，我做出了一个决定：放弃臃肿的框架和数据库，采用纯静态的单文件结构。这不仅仅是一个技术选择，更是一种对“极简主义”的实践。</p>
+                    <p>复杂系统往往伴随着高昂的维护成本。在软件工程中，我们推崇“高内聚、低耦合”；在日常生活中，我们也应当追求信息的筛选与克制。当我们剥离掉那些为了炫技而存在的特效后，真正核心的内容——也就是文字本身——才得以凸显。</p>
+                    <div class="bg-zinc-900/50 border-l-2 border-white p-5 my-8 text-sm text-zinc-400">
+                        “优秀的设计不是无法再增加什么，而是无法再删减什么。” —— Antoine de Saint-Exupéry
+                    </div>
+                    <p>摒弃色彩，采用纯粹的黑白灰排版，能够在保持极高专业感的同时，传递出一种工业化的理性美。这也正是本站试图呈现的基调。</p>
+                `
+            },
+            {
+                id: "PUB-002",
+                title: "信息熵增时代的阅读策略",
+                excerpt: "面对算法推荐和碎片化信息的洪流，建立属于自己的信息过滤漏斗已经成为一项必备的生存技能。",
+                category: "THOUGHTS",
+                date: "2024.05.18",
+                content: `<p>长文阅读正在成为一种稀缺能力。在此记录我个人构建信息过滤系统的几个阶段...</p>`
+            }
+        ];
+
+        function renderHome() {
+            const container = document.getElementById('featured-posts');
+            container.innerHTML = posts.map(post => `
+                <div class="group bg-zinc-900/20 border border-zinc-800 p-6 md:p-8 hover:border-zinc-500 transition duration-300 cursor-pointer" onclick="viewPost('${post.id}')">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="text-[10px] font-mono text-white">${post.date} / ${post.category}</div>
+                    </div>
+                    <h3 class="text-xl font-bold text-zinc-200 mb-3 group-hover:text-white transition">${post.title}</h3>
+                    <p class="text-sm text-zinc-400 leading-relaxed">${post.excerpt}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderList() {
+            const container = document.getElementById('all-posts');
+            container.innerHTML = posts.map(post => `
+                <div class="flex flex-col md:flex-row md:items-center justify-between group cursor-pointer border border-transparent hover:bg-zinc-900/40 hover:border-zinc-800 p-4 -mx-4 transition rounded" onclick="viewPost('${post.id}')">
+                    <div class="flex-1">
+                        <h3 class="text-base font-bold text-zinc-200 group-hover:text-white transition mb-1">${post.title}</h3>
+                        <div class="text-xs text-zinc-500">${post.excerpt}</div>
+                    </div>
+                    <div class="text-[10px] font-mono text-zinc-500 mt-3 md:mt-0 md:ml-6 whitespace-nowrap">
+                        ${post.date} / ${post.category}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showSection(sectionId) {
+            ['home-section', 'blog-list-section', 'post-detail-section'].forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(`${sectionId}-section`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function viewPost(id) {
+            const post = posts.find(p => p.id === id);
+            if (post) {
+                document.getElementById('post-title').innerText = post.title;
+                document.getElementById('post-meta-top').innerText = `${post.date} // CATEGORY: ${post.category}`;
+                document.getElementById('post-content').innerHTML = post.content;
+                showSection('post-detail');
+            }
+        }
+
+        function addComment() {
+            const name = document.getElementById('comment-name').value || 'Anonymous';
+            const text = document.getElementById('comment-text').value;
+            if (!text) return;
+            const display = document.getElementById('comments-display');
+            display.insertAdjacentHTML('afterbegin', `
+                <div class="bg-zinc-900/30 p-4 border border-zinc-800/50">
+                    <div class="text-[10px] font-mono text-white mb-2">${name}</div>
+                    <p class="text-sm text-zinc-300">${text}</p>
+                </div>
+            `);
+            document.getElementById('comment-text').value = "";
+        }
+
+        window.onload = () => { renderHome(); renderList(); };
+    </script>
+</body>
+</html>
